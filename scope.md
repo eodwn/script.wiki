@@ -5,6 +5,19 @@
 * 전역 유효범위(Global Scope) : 스크립트 전체에서 참조
 * 지역 유효범위(Local Scope) : 정의된 함수안에서만 참조
 
+      //전역 스코프
+       function globalScope(){
+           var scope = 30;
+           console.log(scope);
+       
+           //지역 스코프
+           function localScope(){
+               var scope = 30;
+               console.log(scope);
+           }
+       }
+
+
 ### scope 특징
 * 함수 단위로 정의 : 여러개의 변수를 참조할 때 가장 가까운 범위의 변수를 참조함.
 * var 키워드 생략 : 전역 변수로 선언됩니다.
@@ -14,9 +27,29 @@
 
 다른 프로그래밍 언어의 경우 선언문 전에 호출됐을때 에러가 난다. 하지만 자바스크립트의 경우 변수 선언문이 유효범위 안에 제일 상단부로 끌어올려지게 되고 선언문에 있던 자리에서 초기화가 이루어지는 결과를 갖는다.
 
+
+    function showName() {
+         console.log("First Name : " + name);
+         var name = "youngju";
+         console.log("Last Name : " + name);
+    }
+    showName();
+
+    // First Name : undefined
+    // Last Name : youngju
+    // First Name이 undefined인 이유는 지역변수 name이 호이스트 되었기 때문입니다.
+
+스크립트 엔진 해석
+
+    function showName() {
+         var name; // name 변수는 호이스트 되었습니다. 할당은 이후에 발생하기 때문에, 이 시점에 name의 값은 undefined 입니다.
+         console.log("First name : " + name); // First Name : undefined
+         name = "youngju"; // name에 값이 할당 되었습니다.
+         console.log("Last Name : " + name); // Last Name : youngju
+    }
+
 * 함수 선언문 형태로 정의한 함수에서만 발생
 * 함수 표현식, 생성자 함수에서는 발생하지 않음
-
 
 ### 실행컨텍스트
 
