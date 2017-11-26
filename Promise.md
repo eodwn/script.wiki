@@ -15,8 +15,8 @@ var promise = new Promise(function(resolve, reject) { ... });
 * 해결됨(settled) - 처리되거나 거부
 
 ### 메서드
-.then - 프라미스 처리 시 수행할 작업을 지정
-.catch - 프라미스 거부 시 수행할 작업을 지정
+* .then - 프라미스 처리 시 수행할 작업을 지정
+* .catch - 프라미스 거부 시 수행할 작업을 지정
 
 참고 : http://programmingsummaries.tistory.com/325
 
