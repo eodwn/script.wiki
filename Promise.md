@@ -1,4 +1,7 @@
-## Promise란
+## Promise
 
-### 콜백함수
-이벤트 리스너에 자주 사용 - 비동기식
+
+## async, await
+
+
+참고 : http://programmingsummaries.tistory.com/325
