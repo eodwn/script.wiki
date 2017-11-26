@@ -4,7 +4,7 @@
 ### 구문
 var promise = new Promise(function(resolve, reject) { ... });
 
-* promise - 프라미스가 할당되는 변수 이름
+### 매개변수
 * resolve - 프라미스가 성공적으로 완료되었음을 나타내기 위해 실행되는 함수
 * reject - 프라미스가 거부되었음을 나타내기 위해 실행되는 함수
 
