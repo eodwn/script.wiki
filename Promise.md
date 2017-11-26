@@ -1,5 +1,5 @@
 ## Promise
-아직 계산되지 않은 값에 대해 수행할 작업을 예약 및 알림.
+아직 계산되지 않은 값에 대해 수행할 작업을 예약
 
 ### 구문
 var promise = new Promise(function(resolve, reject) { ... });
