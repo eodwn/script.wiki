@@ -1,4 +1,4 @@
-## underscorejs 란
+## underscorejs
 라이브러리
 
 ## underscore template
