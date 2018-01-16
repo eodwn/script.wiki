@@ -122,6 +122,9 @@ underscore에서는 함수에서 처리하는 인자에 따라 아래와 같이 
 - now : 현재 시간을 정수형 timestamp로 반환한다.
 - template : 탬플릿 포맷이 적용된 함수를 반환한다. <%= %>는 변수나 함수호출, <% %> javascript 코드 호출, <%- %>는 HTML-escape된 문자를 처리한다.
 
+### Object-Oriented Style
+
+
 ### Chaining
 연속적으로 결과를 처리하도록 구조화하는 함수형 프로그래밍 방법을 지원
 - chain : value가 호출되기 전까지 계속해서 wrapped 객체를 반환 받도록한다
