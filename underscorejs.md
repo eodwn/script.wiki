@@ -5,102 +5,125 @@
 콜렉션(Collections)을 입력 받아 처리하는 유틸 함수.
 
 * _.each(list, iteratee, [context]) : 콜렉션의 내용을 반복하고 각 요소를 순차적으로 처리.
-> `_.each([1, 2, 3], alert);
-=> 차례대로 각 번호를 알려줌`
+    <pre>
+    _.each([1, 2, 3], alert);
+    => 차례대로 각 번호를 알려줌</pre>
 * _.map(list, iteratee, [context]) : list의 각 값을 매핑하여 새로운 값 배열을 만듬.
-> `_.map ([1, 2, 3], function (num) {return num * 3;});
-=> [3, 6, 9]`
+    <pre>
+    _.map ([1, 2, 3], function (num) {return num * 3;});
+    => [3, 6, 9]</pre>
 * _.reduce(list, iteratee, [memo], [context]) : 값 목록 을 하나의 값으로 요약.
-> `var sum = _.reduce([1, 2, 3], function(memo, num){ return memo + num; }, 0);`
-> `=> 6` 
+    <pre>
+    var sum = _.reduce([1, 2, 3], function(memo, num){ return memo + num; }, 0);
+    => 6</pre>
 * _.reduceRight(list, iteratee, [memo], [context]) : 
-> `var list = [[0, 1], [2, 3], [4, 5]];`
-
-> `var flat = _.reduceRight(list, function(a, b) { return a.concat(b); }, []);`
-> `=> [4, 5, 2, 3, 0, 1]`
+    <pre>
+    var list = [[0, 1], [2, 3], [4, 5]];
+    var flat = _.reduceRight(list, function(a, b) { return a.concat(b); }, []);
+    => [4, 5, 2, 3, 0, 1]</pre>
 * _.find(list, predicate, [context]) : 찾기 조건에 해당하는 콜렉션의 첫번째 값을 반환, 전체 목록을 탐색하지 않음.
-> `var even = _.find ([1, 2, 3, 4, 5, 6], function (num) {return num % 2 == 0;});`
-> `=> 2`
+    <pre>
+    var even = _.find ([1, 2, 3, 4, 5, 6], function (num) {return num % 2 == 0;});
+    => 2</pre>
 * _.filter(list, predicate, [context]) : 찾기 조건에 해당하는 모든 값의 배열을 반환.
-> `var evens = _.filter ([1, 2, 3, 4, 5, 6], function (num) {return num % 2 == 0}};`
-> `=> [2, 4, 6]`
+    <pre>
+    var evens = _.filter ([1, 2, 3, 4, 5, 6], function (num) {return num % 2 == 0}};
+    => [2, 4, 6]</pre>
 * _.where(list, properties) : 속성에 나열된 모든 키 - 값 쌍을 포함하는 모든 값의 배열을 반환.
-> `_.where(listOfPlays, {author: "Shakespeare", year: 1611});`
-> `=> [{title: "Cymbeline", author: "Shakespeare", year: 1611}`
+    <pre>
+    _.where(listOfPlays, {author: "Shakespeare", year: 1611});
+    => [{title: "Cymbeline", author: "Shakespeare", year: 1611}</pre>
 * _.findWhere(list, properties) : 프로퍼티 인자를 포함하는 콜랙션내 첫번째 오프젝트를 반환.
-> `_.findWhere(publicServicePulitzers, {newsroom: "The New York Times"});`
-
-> `=> {year: 1918, newsroom: "The New York Times",`
->   `reason: "For its public service in publishing in full so many official reports,`
->   `documents and speeches by European statesmen relating to the progress and`
->   `conduct of the war."}`
+    <pre>
+    _.findWhere(publicServicePulitzers, {newsroom: "The New York Times"});
+    => {year: 1918, newsroom: "The New York Times",
+        reason: "For its public service in publishing in full so many official reports,
+                 documents and speeches by European statesmen relating to the progress and
+                 conduct of the war."
+       }</pre>
 * _.reject(list, predicate, [context]) : 찾기 조건에 해당하지 않는 콜렉션의 모든 값을 반환. <-> filter
-> `var odds = _.reject ([1, 2, 3, 4, 5, 6], function (num) {return num % 2 == 0}};`
-> `=> [1, 3, 5]`
+    <pre>
+    var odds = _.reject ([1, 2, 3, 4, 5, 6], function (num) {return num % 2 == 0}};
+    => [1, 3, 5]</pre>
 * _.every(list, [predicate], [context]) : 콜랙션내 값들이 조건에 모두 통과되는 경우에만 true를 반환.
-> `_.every ([2, 4, 5], function (num) {return num % 2 == 0;});`
-> `=> false`
+    <pre>
+    _.every ([2, 4, 5], function (num) {return num % 2 == 0;});
+    => false </pre>
 * _.some(list, [predicate], [context]) : 콜랙션내 값 중 하나라도 조건에 통과되는 경우에 true를 반환.
-> `_.some ([null, 0, 'yes', false]);`
-> `=> true`
+    <pre>
+    _.some ([null, 0, 'yes', false]);
+    => true</pre>
 * _.contains(list, value, [fromIndex]) : 콜랙션내 값중 동일한 값이 존재하는 경우에 true를 반환.
-> `_.contains([1, 2, 3], 3);`
-> `=> true`
+    <pre>
+    _.contains([1, 2, 3], 3);
+    => true</pre>
 * _.invoke(list, methodName, *arguments) : 콜랙션을 인자로 넘겨받은 함수명을 가진 함수에 넘겨 호출.
-> `_.invoke([[5, 1, 7], [3, 2, 1]], 'sort');`
-> `=> [[1, 5, 7], [1, 2, 3]]`
+    <pre>
+    _.invoke([[5, 1, 7], [3, 2, 1]], 'sort');
+    => [[1, 5, 7], [1, 2, 3]]</pre>
 * _.pluck(list, propertyName) : propertyName과 동일한 콜렉션에 포함된 오브젝트의 key에 해당하는 value를 반환.
-> `var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];`
-> `_.pluck(stooges, 'name');`
-> `=> ["moe", "larry", "curly"]`
+    <pre>
+    var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
+    _.pluck(stooges, 'name');
+    => ["moe", "larry", "curly"]</pre>
 * _.max(list, [iteratee], [context]) : 가장 큰 값을 가진 객체를 반환.
-> `var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];`
-> `_.max(stooges, function(stooge){ return stooge.age; });`
-> `=> {name: 'curly', age: 60};`
+    <pre>
+    var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
+    _.max(stooges, function(stooge){ return stooge.age; });
+    => {name: 'curly', age: 60};</pre>
 * _.min(list, [iteratee], [context]) : 가장 작은 값을 가진 객체를 반환.
-> `var numbers = [10, 5, 100, 2, 1000];`
-> `_.min(numbers);`
-> `=> 2`
+    <pre>
+    var numbers = [10, 5, 100, 2, 1000];
+    _.min(numbers);
+    => 2</pre>
 * _.sortBy(list, iteratee, [context]) : 입력받은 조건으로 정렬하여 반환.
-> `_.sortBy([1, 2, 3, 4, 5, 6], function(num){ return Math.sin(num); });`
-> `=> [5, 4, 6, 3, 1, 2]`
+    <pre>
+    var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
+    _.sortBy(stooges, 'name');
+    => [{name: 'curly', age: 60}, {name: 'larry', age: 50}, {name: 'moe', age: 40}];</pre>
 * _.groupBy(list, iteratee, [context]) : 입력받은 조건으로 조건 결과값을 키로 하여 콜랙션을 반환.
-> `_.groupBy ([ 'one', 'two', 'three'], 'length');`
-> `=> {3 : [ "one", "two"], 5 : [ "three"]}`
+    <pre>
+    _.groupBy ([ 'one', 'two', 'three'], 'length');
+    => {3 : [ "one", "two"], 5 : [ "three"]}</pre>
 * _.indexBy(list, iteratee, [context]) : 입력받은 조건을 index 키로 하여 콜렉션을 반환.
->  `var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];`
-
->  `_.indexBy(stooges, 'age');`
-
->  `=> {`
-
->    `"40": {name: 'moe', age: 40},`
-
->    `"50": {name: 'larry', age: 50},`
-
->    `"60": {name: 'curly', age: 60}`
-
->  `}`
+    <pre>
+    var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
+    _.indexBy(stooges, 'age');
+    => {
+        "40": {name: 'moe', age: 40},
+        "50": {name: 'larry', age: 50},
+        "60": {name: 'curly', age: 60}
+       } </pre>
 * _.countBy(list, iteratee, [context]) : 해당 그룹의 값의 수에 대한 카운트를 반환.
-> `_.countBy([1, 2, 3, 4, 5], function(num) {`
->   `return num % 2 == 0 ? 'even': 'odd';`
-> `});`
-> `=> {odd: 3, even: 2}`
+    <pre>
+    _.countBy([1, 2, 3, 4, 5], function(num) {
+    return num % 2 == 0 ? 'even': 'odd';
+    });
+    => {odd: 3, even: 2}</pre>
 * _.shuffle(list) : 콜렉션 내 값의 순서를 섞어서 반환.
-> `_.shuffle([1, 2, 3, 4, 5, 6]);`
-> `=> [4, 1, 6, 3, 5, 2]`
+    <pre>
+    _.shuffle([1, 2, 3, 4, 5, 6]);
+    => [4, 1, 6, 3, 5, 2] </pre>
 * _.sample(list, [n]) : 콜랙션 내에서 원하는 갯수 만큼 랜덤하게 반환.
-> `_.sample([1, 2, 3, 4, 5, 6], 3);`
-> `=> [1, 6, 2]`
+    <pre>
+    _.sample([1, 2, 3, 4, 5, 6], 3);
+    => [1, 6, 2]
+    </pre>
 * _.toArray(list) : 입력 인자를 배열로 반환하며 arguments 객체를 변환하는 데 유용.
-> `(function(){ return _.toArray(arguments).slice(1); })(1, 2, 3, 4);`
-> `=> [2, 3, 4]`
+    <pre>
+    (function(){ return _.toArray(arguments).slice(1); })(1, 2, 3, 4);
+    => [2, 3, 4]
+    </pre>
 * _.size(list) : 콜랙션의 수를 반환.
-> `_.size({one: 1, two: 2, three: 3});`
-> `=> 3`
+    <pre>
+    _.size({one: 1, two: 2, three: 3});
+    => 3
+    </pre>
 * _.partition(array, predicate) : 하나의 콜랙션을 조건에 따라 분리하여 반환.
-> `_.partition([0, 1, 2, 3, 4, 5], isOdd);`
-> `=> [[1, 3, 5], [0, 2, 4]]`
+    <pre>
+    _.partition([0, 1, 2, 3, 4, 5], isOdd);
+    => [[1, 3, 5], [0, 2, 4]]
+    </pre>
 
 ### Array
 배열을 기본인자로 받아들이며 해당 배열을 변환하거나 분석합니다.
