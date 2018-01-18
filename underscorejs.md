@@ -6,8 +6,8 @@
 
 * _.each(list, iteratee, [context]) : 콜렉션의 내용을 반복하고 각 요소를 순차적으로 처리.
 > `_.each([1, 2, 3], alert);
-=> 차례대로 각 번호를 알려줍니다`
-* _.map(list, iteratee, [context]) : list의 각 값을 매핑하여 새로운 값 배열을 만듬 .
+=> 차례대로 각 번호를 알려줌`
+* _.map(list, iteratee, [context]) : list의 각 값을 매핑하여 새로운 값 배열을 만듬.
 > `_.map ([1, 2, 3], function (num) {return num * 3;});
 => [3, 6, 9]`
 * _.reduce(list, iteratee, [memo], [context]) : 값 목록 을 하나의 값으로 요약.
