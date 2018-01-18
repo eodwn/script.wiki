@@ -107,23 +107,19 @@
 * _.sample(list, [n]) : 콜랙션 내에서 원하는 갯수 만큼 랜덤하게 반환.
     <pre>
     _.sample([1, 2, 3, 4, 5, 6], 3);
-    => [1, 6, 2]
-    </pre>
+    => [1, 6, 2]</pre>
 * _.toArray(list) : 입력 인자를 배열로 반환하며 arguments 객체를 변환하는 데 유용.
     <pre>
     (function(){ return _.toArray(arguments).slice(1); })(1, 2, 3, 4);
-    => [2, 3, 4]
-    </pre>
+    => [2, 3, 4]</pre>
 * _.size(list) : 콜랙션의 수를 반환.
     <pre>
     _.size({one: 1, two: 2, three: 3});
-    => 3
-    </pre>
+    => 3</pre>
 * _.partition(array, predicate) : 하나의 콜랙션을 조건에 따라 분리하여 반환.
     <pre>
     _.partition([0, 1, 2, 3, 4, 5], isOdd);
-    => [[1, 3, 5], [0, 2, 4]]
-    </pre>
+    => [[1, 3, 5], [0, 2, 4]]</pre>
 
 ### Array
 배열을 기본인자로 받아들이며 해당 배열을 변환하거나 분석합니다.
