@@ -1,15 +1,20 @@
 ## underscorejs
-함수형 자바스크립트 라이브러리
-underscore에서는 함수에서 처리하는 인자에 따라 아래와 같이 구분이 됩니다.
+함수형 자바스크립트 라이브러리.
 
 ### Collection
-콜렉션(Collections)을 입력 받아 처리하는 유틸 함수들입니다.
+콜렉션(Collections)을 입력 받아 처리하는 유틸 함수.
 
-* each : 콜렉션의 내용을 순차적으로 처리합니다.
-* map : 콜렉션의 내용을 입력된 함수로 순차적으로 처리하여 새로운 콜렉션을 생성합니다.
-* reduce : 콜렉션을 순차적으로 처리하면서 이전 처리 내용을 매번 넘겨 받습니다. 이전 처리 내용을 첫번째 인자로 넘겨 받습니다.
-* reduceRight : 콜렉션을 순차적으로 처리하면서 이전 처리 내용을 매번 넘겨 받습니다. 이전 처리 내용을 두번째 인자로 넘겨 받습니다.
-* find : 찾기 조건에 해당하는 콜렉션의 첫번째 값을 반환합니다.
+* _.each(list, iteratee, [context]) : 콜렉션의 내용을 반복하고 각 요소를 순차적으로 처리.
+> `_.each([1, 2, 3], alert);
+=> 차례대로 각 번호를 알려줍니다`
+* _.map(list, iteratee, [context]) : list의 각 값을 매핑하여 새로운 값 배열을 만듬 .
+> `_.map ([1, 2, 3], function (num) {return num * 3;});
+=> [3, 6, 9]`
+* _.reduce(list, iteratee, [memo], [context]) : 값 목록 을 하나의 값으로 요약.
+> `var sum = _.reduce ([1, 2, 3], function (메모, 숫자) (return memo + num;}, 0);
+=> 6` 
+* _.reduceRight(list, iteratee, [memo], [context]) : 콜렉션을 순차적으로 처리하면서 이전 처리 내용을 매번 넘겨 받습니다. 이전 처리 내용을 두번째 인자로 넘겨 받습니다.
+* _.find(list, predicate, [context]) : 찾기 조건에 해당하는 콜렉션의 첫번째 값을 반환합니다.
 * filter : 찾기 조건에 해당하는 콜렉션의 모든 값을 반환합니다.
 * where : 프로퍼티 인자를 포함하는 콜랙션내 모든 오프젝트를 반환합니다.
 * findWhere : 프로퍼티 인자를 포함하는 콜랙션내 첫번째 오프젝트를 반환합니다.
