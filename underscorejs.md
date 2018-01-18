@@ -217,8 +217,18 @@
 
 ### Chaining
 연속적으로 결과를 처리하도록 구조화하는 함수형 프로그래밍 방법을 지원
-- chain : value가 호출되기 전까지 계속해서 wrapped 객체를 반환 받도록한다
-
-- value : wrapped객체의 값을 반환한다.
+- _.chain(obj) : value가 호출되기 전까지 계속해서 wrapped 객체를 반환 받도록한다
+    <pre>
+    var stooges = [{name: 'curly', age: 25}, {name: 'moe', age: 21}, {name: 'larry', age: 23}];
+    var youngest = _.chain(stooges)
+      .sortBy(function(stooge){ return stooge.age; })
+      .map(function(stooge){ return stooge.name + ' is ' + stooge.age; })
+      .first()
+      .value();
+    => "moe is 21"</pre>
+- _.chain(obj).value() : wrapped객체의 값을 반환한다.
+    <pre>
+    _.chain([1, 2, 3]).reverse().value();
+    => [3, 2, 1]</pre>
 
 
