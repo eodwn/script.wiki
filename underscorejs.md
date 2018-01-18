@@ -124,93 +124,104 @@
 ### Array
 배열을 기본인자로 받아들이며 해당 배열을 변환하거나 분석합니다.
 
-* first : 배열의 첫번째 값을 반환합니다.
-* initial : 마지막 값을 제외한 나머지를 반환합니다. n을 입력받으면 뒤에서 n개의 값을 제외한 나머지를 반환합니다.
-* last : 마지막 값을 반환합니다.
-* rest : 첫번째 값을 제외한 나머지를 반환합니다. n을 입력받으면 앞에서 n개의 값을 제외한 나머지를 반환합니다.
-* compact : false 값들을 제외한 값들을 반환합니다.
-* flatten : 배열내의 차원을 제거하여 반환합니다.
-* without : 제외할 값들을 인자로 넘겨주어 배열에서 해당 값을 제외한 값들을 반환합니다.
-* union : 배열들을 합집합화 하여 반환합니다.
-* intersection : 배열들을 교집합화 하여 반환합니다.
-* difference : 배열들을 차집합화 하여 반환합니다.
-* uniq : 중복값을 제외하여 반환합니다.
-* zip : 인자로 넘겨받은 배열들을 인덱스가 동일한 값들 끼리 묶어서 반환합니다.
-* object : 인자로 넘겨받은 배열들을 합쳐서 key/value를 가지는 객체로 만들어 반환합니다.
-* indexOf : 배열내 해당 값의 첫번째 인덱스를 반환합니다.
-* lastIndexOf : 배열내 해당 값의 마지막 인덱스를 반환합니다.
-* sortedIndex : 해당 값을 배열에 삽입하여 정렬되었을 때의 인덱스 값을 반환합니다.
-* range : 인자 범위에 해당하는 값의 배열을 생성하여 반환합니다.
+* _.first(array, [n]) : 배열의 첫번째 값을 반환합니다.
+* _.initial(array, [n]) : 마지막 값을 제외한 나머지를 반환합니다. n을 입력받으면 뒤에서 n개의 값을 제외한 나머지를 반환합니다.
+* _.last(array, [n]) : 마지막 값을 반환합니다.
+* _.rest(array, [index]) : 첫번째 값을 제외한 나머지를 반환합니다. n을 입력받으면 앞에서 n개의 값을 제외한 나머지를 반환합니다.
+* _.compact(array) : false 값들을 제외한 값들을 반환합니다.
+* _.flatten(array, [shallow]) : 배열내의 차원을 제거하여 반환합니다.
+* _.without(array, *values) : 제외할 값들을 인자로 넘겨주어 배열에서 해당 값을 제외한 값들을 반환합니다.
+* _.union(*arrays) : 배열들을 합집합화 하여 반환합니다.
+* _.intersection(*arrays) : 배열들을 교집합화 하여 반환합니다.
+* _.difference(array, *others) : 배열들을 차집합화 하여 반환합니다.
+* _.uniq(array, [isSorted], [iteratee]) : 중복값을 제외하여 반환합니다.
+* _.zip(*arrays) : 인자로 넘겨받은 배열들을 인덱스가 동일한 값들 끼리 묶어서 반환합니다.
+* _.unzip(array) : 
+* _.object(list, [values]) : 인자로 넘겨받은 배열들을 합쳐서 key/value를 가지는 객체로 만들어 반환합니다.
+* _.indexOf(array, value, [isSorted]) : 배열내 해당 값의 첫번째 인덱스를 반환합니다.
+* _.lastIndexOf(array, value, [fromIndex]) : 배열내 해당 값의 마지막 인덱스를 반환합니다.
+* _.sortedIndex(list, value, [iteratee], [context]) : 해당 값을 배열에 삽입하여 정렬되었을 때의 인덱스 값을 반환합니다.
+* _.findIndex(array, predicate, [context]) : 
+* _.findLastIndex(array, predicate, [context]) : 
+* _.range([start], stop, [step]) : 인자 범위에 해당하는 값의 배열을 생성하여 반환합니다.
 
 ### Function
 함수를 확장하거나 호출 시점을 조절합니다.
 
-* bind : 함수에 object 값과 인자를 binding 합니다.
-* bindAll : 입력받은 함수 이름들을 해당 객체에 모두 binding 합니다.
-* partial : 기존의 함수에 인자값을 고정하여 새로운 함수를 반환한다.
-* memoize : 함수를 caching 함으로써 함수처리 속도를 높일 수 있도록합니다.
-* delay : setTimeout 처럼 특정 시간이후에 함수 호출을 합니다.
-* defer : 함수가 종료되기 전에 호출되도록 함수 큐에 등록한다.
-* throttle : 특정 delay 안에 반복적으로 호출이 되면 첫 호출만 유요하게 호출하는 함수로 반환한다.
-* debounce : 특정 delay 이후에 호출이 되는 함수로 반환한다.
-* once : 무조건 한번만 호출이되는 함수로 반환한다.
-* after : 특정 회수의 호출이 이루어져야 유효 호출이되는 함수로 반환한다.
-* before : 몇회 이상 호출 되지 못하게 하는 함수로 반환한다.
-* wrap : 함수를 wrapping한 함수를 반환한다.
-* negate : 인자의 부정형을 예측하는 함수를 반환한다.
-* compose : 입력받은 함수를 조합한 함수를 반환한다.
+* _.bind(function, object, *arguments) : 함수에 object 값과 인자를 binding 합니다.
+* _.bindAll(object, *methodNames) : 입력받은 함수 이름들을 해당 객체에 모두 binding 합니다.
+* _.partial(function, *arguments) : 기존의 함수에 인자값을 고정하여 새로운 함수를 반환한다.
+* _.memoize(function, [hashFunction]) : 함수를 caching 함으로써 함수처리 속도를 높일 수 있도록합니다.
+* _.delay(function, wait, *arguments) : setTimeout 처럼 특정 시간이후에 함수 호출을 합니다.
+* _.defer(function, *arguments) : 함수가 종료되기 전에 호출되도록 함수 큐에 등록한다.
+* _.throttle(function, wait, [options]) : 특정 delay 안에 반복적으로 호출이 되면 첫 호출만 유요하게 호출하는 함수로 반환한다.
+* _.debounce(function, wait, [immediate]) : 특정 delay 이후에 호출이 되는 함수로 반환한다.
+* _.once(function) : 무조건 한번만 호출이되는 함수로 반환한다.
+* _.after(count, function) : 특정 회수의 호출이 이루어져야 유효 호출이되는 함수로 반환한다.
+* _.before(count, function) : 몇회 이상 호출 되지 못하게 하는 함수로 반환한다.
+* _.wrap(function, wrapper) : 함수를 wrapping한 함수를 반환한다.
+* _.negate(predicate) : 인자의 부정형을 예측하는 함수를 반환한다.
+* _.compose(*functions) : 입력받은 함수를 조합한 함수를 반환한다.
 
 ### Object
 객체를 확장하거나 객체를 분석
 
-* keys : 인자 객체의 모든 key들을 반환한다.
-* values : 인자 객체의 모든 value들을 반환한다.
-* pairs : 인자 객체를 [key,value] 쌍의 리스트로 반환한다.
-* invert : 인자 객체의 key와 value를 역전시켜 반환한다.
-* functions : 인자 객체가 가진 모든 함수 명을 반환한다.
-* extend : 객체들을 통합하여 반환한다.
-* pick : 특정 key/value 만을 반환한다.
-* omit : 특정 key/value를 제외한 나머지를 반환한다.
-* defaults : 객체에 default 값을 설정한다.
-* clone : 객체를 복사하여 반환한다.
-* tap : 객체를 인자로 받은 함수에 넘겨주고 객체를 다시 반환한다.
-* has : 객체가 해당 key를 가지고 있는지 여부를 반환한다.
-* matches : 해당 key/value를 포함하는지 판단하는 함수를 반환한다.
-* property : 인자로 받은 key의 값을 반환하는 함수를 반환한다.
-* isEqual : 객체를 비교하여 동일한지 판단한다.
-* isEmpty : 빈객체인지 확인한다.
-* isElement : DOM 객체인지 확인한다.
-* isArray : 배열인지 확인한다.
-* isObject : 객체인지 확인한다.
-* isArguments : 입력인자인지 확인한다.
-* isFunction : 함수인지 확인한다.
-* isString : 문자열인지 확인한다.
-* isNumber : 숫자인지 확인한다.
-* isFinite : 유한 숫자인지 확인한다.
-* isBoolean : 불리언 값인지 확인한다.
-* isDate : 날짜인지 확인한다.
-* isRegExp : 정규식인지 확인한다.
-* isNaN : NaN인지 확인한다.
-* isNull : null인지 확인한다.
-* isUndefined : undefined인지 확인한다.
+* _.keys(object) : 인자 객체의 모든 key들을 반환한다.
+* _.allKeys(object) : 
+* _.values(object) : 인자 객체의 모든 value들을 반환한다.
+* _.mapObject(object, iteratee, [context]) : 
+* _.pairs(object) : 인자 객체를 [key,value] 쌍의 리스트로 반환한다.
+* _.invert(object) : 인자 객체의 key와 value를 역전시켜 반환한다.
+* _.create(prototype, props) : 
+* _.functions(object) : 인자 객체가 가진 모든 함수 명을 반환한다.
+* _.findKey(object, predicate, [context]) : 
+* _.extend(destination, *sources) : 객체들을 통합하여 반환한다.
+* _.extendOwn(destination, *sources) : 
+* _.pick(object, *keys) : 특정 key/value 만을 반환한다.
+* _.omit(object, *keys) : 특정 key/value를 제외한 나머지를 반환한다.
+* _.defaults(object, *defaults) : 객체에 default 값을 설정한다.
+* _.clone(object) : 객체를 복사하여 반환한다.
+* _.tap(object, interceptor) : 객체를 인자로 받은 함수에 넘겨주고 객체를 다시 반환한다.
+* _.has(object, key) : 객체가 해당 key를 가지고 있는지 여부를 반환한다.
+* _.matcher(attrs) : 해당 key/value를 포함하는지 판단하는 함수를 반환한다.
+* _.property(key) : 인자로 받은 key의 값을 반환하는 함수를 반환한다.
+* _.propertyOf(object) : 
+* _.isEqual(object, other) : 객체를 비교하여 동일한지 판단한다.
+* _.isMatch(object, properties) : 
+* _.isEmpty(object) : 빈객체인지 확인한다.
+* _.isElement(object) : DOM 객체인지 확인한다.
+* _.isArray(object) : 배열인지 확인한다.
+* _.isObject(value) : 객체인지 확인한다.
+* _.isArguments(object) : 입력인자인지 확인한다.
+* _.isFunction(object) : 함수인지 확인한다.
+* _.isString(object) : 문자열인지 확인한다.
+* _.isNumber(object) : 숫자인지 확인한다.
+* _.isFinite(object) : 유한 숫자인지 확인한다.
+* _.isBoolean(object) : 불리언 값인지 확인한다.
+* _.isDate(object) : 날짜인지 확인한다.
+* _.isRegExp(object) : 정규식인지 확인한다.
+* _.isError(object) : 
+* _.isNaN(object) : NaN인지 확인한다.
+* _.isNull(object) : null인지 확인한다.
+* _.isUndefined(value) : undefined인지 확인한다.
 
 ### Utility
 유틸 함수들입니다.
 
-- noConflict : underscore 객체를 반환합니다.
-- identity : 입력받은 인자를 반환합니다.
-- constant : 입력받은 인자를 반환하는 함수를 반환합니다.
-- noop : undefined를 반환합니다.
-- times : 입력된 n 번 만큼 함수를 반복합니다. 반복시에 index값을 인자로 받으며 결과값의 배열을 반환합니다.
-- random : 범위내의 random값을 생성합니다.
-- mixin : 객체에 함수를 추가하여 확장합니다.
-- iteratee : 콜랙션에서 각 요소에 대한 값을 처리하는 콜백함수를 반환합니다.
-- uniqueId : unique ID를 생성합니다. prefix를 받으면 prefix에 ID를 붙여서 반환합니다.
-- escape : HTML에 삽입가능한 문자열로 변환하여 반환합니다.
-- unescape : escape 함수의 반대로 escape 변환된 문자를 재변환하여 반환합니다.
-- result : 인자로 받은 이름을 가진 객체 값이 함수이면 해당 함수를 실행하여 값을 반환한다.
-- now : 현재 시간을 정수형 timestamp로 반환한다.
-- template : 탬플릿 포맷이 적용된 함수를 반환한다. <%= %>는 변수나 함수호출, <% %> javascript 코드 호출, <%- %>는 HTML-escape된 문자를 처리한다.
+- _.noConflict() : underscore 객체를 반환합니다.
+- _.identity(value) : 입력받은 인자를 반환합니다.
+- _.constant(value) : 입력받은 인자를 반환하는 함수를 반환합니다.
+- _.noop() : undefined를 반환합니다.
+- _.times(n, iteratee, [context]) : 입력된 n 번 만큼 함수를 반복합니다. 반복시에 index값을 인자로 받으며 결과값의 배열을 반환합니다.
+- _.random(min, max) : 범위내의 random값을 생성합니다.
+- _.mixin(object) : 객체에 함수를 추가하여 확장합니다.
+- _.iteratee(value, [context]) : 콜랙션에서 각 요소에 대한 값을 처리하는 콜백함수를 반환합니다.
+- _.uniqueId([prefix]) : unique ID를 생성합니다. prefix를 받으면 prefix에 ID를 붙여서 반환합니다.
+- _.escape(string) : HTML에 삽입가능한 문자열로 변환하여 반환합니다.
+- _.unescape(string) : escape 함수의 반대로 escape 변환된 문자를 재변환하여 반환합니다.
+- _.result(object, property, [defaultValue]) : 인자로 받은 이름을 가진 객체 값이 함수이면 해당 함수를 실행하여 값을 반환한다.
+- _.now() : 현재 시간을 정수형 timestamp로 반환한다.
+- _.template(templateString, [settings]) : 탬플릿 포맷이 적용된 함수를 반환한다. <%= %>는 변수나 함수호출, <% %> javascript 코드 호출, <%- %>는 HTML-escape된 문자를 처리한다.
 
 ### Object-Oriented Style
 
