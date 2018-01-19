@@ -5,35 +5,50 @@
 콜렉션(Collections)을 입력 받아 처리하는 유틸 함수.
 
 * _.each(list, iteratee, [context]) : 콜렉션의 내용을 반복하고 각 요소를 순차적으로 처리.
+
     <pre>
     _.each([1, 2, 3], alert);
     => 차례대로 각 번호를 알려줌</pre>
+
 * _.map(list, iteratee, [context]) : list의 각 값을 매핑하여 새로운 값 배열을 만듬.
+
     <pre>
     _.map ([1, 2, 3], function (num) {return num * 3;});
     => [3, 6, 9]</pre>
+
 * _.reduce(list, iteratee, [memo], [context]) : 값 목록 을 하나의 값으로 요약.
+
     <pre>
     var sum = _.reduce([1, 2, 3], function(memo, num){ return memo + num; }, 0);
     => 6</pre>
+
 * _.reduceRight(list, iteratee, [memo], [context]) : 
+
     <pre>
     var list = [[0, 1], [2, 3], [4, 5]];
     var flat = _.reduceRight(list, function(a, b) { return a.concat(b); }, []);
     => [4, 5, 2, 3, 0, 1]</pre>
+
 * _.find(list, predicate, [context]) : 찾기 조건에 해당하는 콜렉션의 첫번째 값을 반환, 전체 목록을 탐색하지 않음.
+
     <pre>
     var even = _.find ([1, 2, 3, 4, 5, 6], function (num) {return num % 2 == 0;});
     => 2</pre>
+
 * _.filter(list, predicate, [context]) : 찾기 조건에 해당하는 모든 값의 배열을 반환.
+
     <pre>
     var evens = _.filter ([1, 2, 3, 4, 5, 6], function (num) {return num % 2 == 0}};
     => [2, 4, 6]</pre>
+
 * _.where(list, properties) : 속성에 나열된 모든 키 - 값 쌍을 포함하는 모든 값의 배열을 반환.
+
     <pre>
     _.where(listOfPlays, {author: "Shakespeare", year: 1611});
     => [{title: "Cymbeline", author: "Shakespeare", year: 1611}</pre>
+
 * _.findWhere(list, properties) : 프로퍼티 인자를 포함하는 콜랙션내 첫번째 오프젝트를 반환.
+
     <pre>
     _.findWhere(publicServicePulitzers, {newsroom: "The New York Times"});
     => {year: 1918, newsroom: "The New York Times",
@@ -41,51 +56,72 @@
                  documents and speeches by European statesmen relating to the progress and
                  conduct of the war."
        }</pre>
+
 * _.reject(list, predicate, [context]) : 찾기 조건에 해당하지 않는 콜렉션의 모든 값을 반환. <-> filter
+
     <pre>
     var odds = _.reject ([1, 2, 3, 4, 5, 6], function (num) {return num % 2 == 0}};
     => [1, 3, 5]</pre>
+
 * _.every(list, [predicate], [context]) : 콜랙션내 값들이 조건에 모두 통과되는 경우에만 true를 반환.
+
     <pre>
     _.every ([2, 4, 5], function (num) {return num % 2 == 0;});
     => false </pre>
+
 * _.some(list, [predicate], [context]) : 콜랙션내 값 중 하나라도 조건에 통과되는 경우에 true를 반환.
     <pre>
     _.some ([null, 0, 'yes', false]);
     => true</pre>
+
 * _.contains(list, value, [fromIndex]) : 콜랙션내 값중 동일한 값이 존재하는 경우에 true를 반환.
+
     <pre>
     _.contains([1, 2, 3], 3);
     => true</pre>
+
 * _.invoke(list, methodName, *arguments) : 콜랙션을 인자로 넘겨받은 함수명을 가진 함수에 넘겨 호출.
+
     <pre>
     _.invoke([[5, 1, 7], [3, 2, 1]], 'sort');
     => [[1, 5, 7], [1, 2, 3]]</pre>
+
 * _.pluck(list, propertyName) : propertyName과 동일한 콜렉션에 포함된 오브젝트의 key에 해당하는 value를 반환.
+
     <pre>
     var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
     _.pluck(stooges, 'name');
     => ["moe", "larry", "curly"]</pre>
+
 * _.max(list, [iteratee], [context]) : 가장 큰 값을 가진 객체를 반환.
+
     <pre>
     var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
     _.max(stooges, function(stooge){ return stooge.age; });
     => {name: 'curly', age: 60};</pre>
+
 * _.min(list, [iteratee], [context]) : 가장 작은 값을 가진 객체를 반환.
+
     <pre>
     var numbers = [10, 5, 100, 2, 1000];
     _.min(numbers);
     => 2</pre>
+
 * _.sortBy(list, iteratee, [context]) : 입력받은 조건으로 정렬하여 반환.
+
     <pre>
     var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
     _.sortBy(stooges, 'name');
     => [{name: 'curly', age: 60}, {name: 'larry', age: 50}, {name: 'moe', age: 40}];</pre>
+
 * _.groupBy(list, iteratee, [context]) : 입력받은 조건으로 조건 결과값을 키로 하여 콜랙션을 반환.
+
     <pre>
     _.groupBy ([ 'one', 'two', 'three'], 'length');
     => {3 : [ "one", "two"], 5 : [ "three"]}</pre>
+
 * _.indexBy(list, iteratee, [context]) : 입력받은 조건을 index 키로 하여 콜렉션을 반환.
+
     <pre>
     var stooges = [{name: 'moe', age: 40}, {name: 'larry', age: 50}, {name: 'curly', age: 60}];
     _.indexBy(stooges, 'age');
@@ -94,29 +130,41 @@
         "50": {name: 'larry', age: 50},
         "60": {name: 'curly', age: 60}
        } </pre>
+
 * _.countBy(list, iteratee, [context]) : 해당 그룹의 값의 수에 대한 카운트를 반환.
+
     <pre>
     _.countBy([1, 2, 3, 4, 5], function(num) {
     return num % 2 == 0 ? 'even': 'odd';
     });
     => {odd: 3, even: 2}</pre>
+
 * _.shuffle(list) : 콜렉션 내 값의 순서를 섞어서 반환.
+
     <pre>
     _.shuffle([1, 2, 3, 4, 5, 6]);
     => [4, 1, 6, 3, 5, 2] </pre>
+
 * _.sample(list, [n]) : 콜랙션 내에서 원하는 갯수 만큼 랜덤하게 반환.
+
     <pre>
     _.sample([1, 2, 3, 4, 5, 6], 3);
     => [1, 6, 2]</pre>
+
 * _.toArray(list) : 입력 인자를 배열로 반환하며 arguments 객체를 변환하는 데 유용.
+
     <pre>
     (function(){ return _.toArray(arguments).slice(1); })(1, 2, 3, 4);
     => [2, 3, 4]</pre>
+
 * _.size(list) : 콜랙션의 수를 반환.
+
     <pre>
     _.size({one: 1, two: 2, three: 3});
     => 3</pre>
+
 * _.partition(array, predicate) : 하나의 콜랙션을 조건에 따라 분리하여 반환.
+
     <pre>
     _.partition([0, 1, 2, 3, 4, 5], isOdd);
     => [[1, 3, 5], [0, 2, 4]]</pre>
@@ -125,75 +173,107 @@
 배열을 기본인자로 받아들이며 해당 배열을 변환하거나 분석합니다.
 
 * _.first(array, [n]) : 배열의 첫번째 값을 반환합니다.
+
     <pre>
     _.first([5, 4, 3, 2, 1]);
     => 5</pre>
+
 * _.initial(array, [n]) : 마지막 값을 제외한 나머지를 반환합니다. n을 입력받으면 뒤에서 n개의 값을 제외한 나머지를 반환합니다.
+
     <pre>
     _.initial([5, 4, 3, 2, 1]);
     => [5, 4, 3, 2]</pre>
+
 * _.last(array, [n]) : 마지막 값을 반환합니다.
+
     <pre>
     _.last([5, 4, 3, 2, 1]);
     => 1</pre>
+
 * _.rest(array, [index]) : 첫번째 값을 제외한 나머지를 반환합니다. n을 입력받으면 앞에서 n개의 값을 제외한 나머지를 반환합니다.
+
     <pre>
     _.rest([5, 4, 3, 2, 1]);
     => [4, 3, 2, 1]</pre>
+
 * _.compact(array) : false 값들을 제외한 값들을 반환합니다.
+
     <pre>
     _.compact([0, 1, false, 2, '', 3]);
     => [1, 2, 3]</pre>
+
 * _.flatten(array, [shallow]) : 배열내의 차원을 제거하여 반환합니다.
+
     <pre>
     _.flatten([1, [2], [3, [[4]]]]);
     => [1, 2, 3, 4];
  
     _.flatten([1, [2], [3, [[4]]]], true);
     => [1, 2, 3, [[4]]];</pre>
+
 * _.without(array, *values) : 제외할 값들을 인자로 넘겨주어 배열에서 해당 값을 제외한 값들을 반환합니다.
+
     <pre>
     _.without([1, 2, 1, 0, 3, 1, 4], 0, 1);
     => [2, 3, 4]</pre>
+
 * _.union(*arrays) : 배열들을 합집합화 하여 반환합니다.
+
     <pre>
     _.union([1, 2, 3], [101, 2, 1, 10], [2, 1]);
     => [1, 2, 3, 101, 10]</pre>
+
 * _.intersection(*arrays) : 배열들을 교집합화 하여 반환합니다.
+
     <pre>
     _.intersection([1, 2, 3], [101, 2, 1, 10], [2, 1]);
     => [1, 2]</pre>
+
 * _.difference(array, *others) : 배열들을 차집합화 하여 반환합니다.
+
     <pre>
     _.difference([1, 2, 3, 4, 5], [5, 2, 10]);
     => [1, 3, 4]</pre>
+
 * _.uniq(array, [isSorted], [iteratee]) : 중복값을 제외하여 반환합니다.
+
     <pre>
     _.uniq([1, 2, 1, 4, 1, 3]);
     => [1, 2, 4, 3]</pre>
+
 * _.zip(*arrays) : 인자로 넘겨받은 배열들을 인덱스가 동일한 값들 끼리 묶어서 반환합니다.
+
     <pre>
     _.zip(['moe', 'larry', 'curly'], [30, 40, 50], [true, false, false]);
     => [["moe", 30, true], ["larry", 40, false], ["curly", 50, false]]</pre>
+
 * _.unzip(array) : 
+
     <pre>
     _.unzip([["moe", 30, true], ["larry", 40, false], ["curly", 50, false]]);
     => [['moe', 'larry', 'curly'], [30, 40, 50], [true, false, false]]</pre>
+
 * _.object(list, [values]) : 인자로 넘겨받은 배열들을 합쳐서 key/value를 가지는 객체로 만들어 반환합니다.
+
     <pre>
     _.object(['moe', 'larry', 'curly'], [30, 40, 50]);
     => {moe: 30, larry: 40, curly: 50}
 
     _.object([['moe', 30], ['larry', 40], ['curly', 50]]);
     => {moe: 30, larry: 40, curly: 50}</pre>
+
 * _.indexOf(array, value, [isSorted]) : 배열내 해당 값의 첫번째 인덱스를 반환합니다.
+
     <pre>
     _.indexOf([1, 2, 3], 2);
     => 1</pre>
+
 * _.lastIndexOf(array, value, [fromIndex]) : 배열내 해당 값의 마지막 인덱스를 반환합니다.
+
     <pre>
     _.lastIndexOf([1, 2, 3, 1, 2, 3], 2);
     => 4</pre>
+
 * _.sortedIndex(list, value, [iteratee], [context]) : 해당 값을 배열에 삽입하여 정렬되었을 때의 인덱스 값을 반환합니다.
     <pre>
     _.sortedIndex([10, 20, 30, 40, 50], 35);
@@ -202,13 +282,17 @@
     var stooges = [{name: 'moe', age: 40}, {name: 'curly', age: 60}];
     _.sortedIndex(stooges, {name: 'larry', age: 50}, 'age');
     => 1</pre>
+
 * _.findIndex(array, predicate, [context]) : 
+
     <pre>
     _.findIndex([4, 6, 8, 12], isPrime);
     => -1 // not found
     _.findIndex([4, 6, 7, 12], isPrime);
     => 2</pre>
+
 * _.findLastIndex(array, predicate, [context]) :
+
     <pre>
     var users = [{'id': 1, 'name': 'Bob', 'last': 'Brown'},
              {'id': 2, 'name': 'Ted', 'last': 'White'},
@@ -218,7 +302,9 @@
       name: 'Ted'
     });
     => 3</pre> 
+
 * _.range([start], stop, [step]) : 인자 범위에 해당하는 값의 배열을 생성하여 반환합니다.
+
     <pre>
     _.range(10);
     => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -235,12 +321,15 @@
 함수를 확장하거나 호출 시점을 조절합니다.
 
 * _.bind(function, object, *arguments) : 함수에 object 값과 인자를 binding 합니다.
+
     <pre>
     var func = function(greeting){ return greeting + ': ' + this.name };
     func = _.bind(func, {name: 'moe'}, 'hi');
     func();
     => 'hi: moe'</pre>
+
 * _.bindAll(object, *methodNames) : 입력받은 함수 이름들을 해당 객체에 모두 binding 합니다.
+
     <pre>
     var buttonView = {
       label  : 'underscore',
@@ -250,7 +339,9 @@
     _.bindAll(buttonView, 'onClick', 'onHover');
     // When the button is clicked, this.label will have the correct value.
     jQuery('#underscore_button').on('click', buttonView.onClick);</pre>
+
 * _.partial(function, *arguments) : 기존의 함수에 인자값을 고정하여 새로운 함수를 반환한다.
+
     <pre>
     var subtract = function(a, b) { return b - a; };
     sub5 = _.partial(subtract, 5);
@@ -261,49 +352,67 @@
     subFrom20 = _.partial(subtract, _, 20);
     subFrom20(5);
     => 15</pre>
+
 * _.memoize(function, [hashFunction]) : 함수를 caching 함으로써 함수처리 속도를 높일 수 있도록합니다.
+
     <pre>
     var fibonacci = _.memoize(function(n) {
       return n < 2 ? n: fibonacci(n - 1) + fibonacci(n - 2);
     });</pre>
+
 * _.delay(function, wait, *arguments) : setTimeout 처럼 특정 시간이후에 함수 호출을 합니다.
+
     <pre>
     var log = _.bind(console.log, console);
     _.delay(log, 1000, 'logged later');
     => 'logged later' // Appears after one second.</pre>
+
 * _.defer(function, *arguments) : 함수가 종료되기 전에 호출되도록 함수 큐에 등록한다.
+
     <pre>
     _.defer(function(){ alert('deferred'); });
     // Returns from the function before the alert runs.</pre>
+
 * _.throttle(function, wait, [options]) : 특정 delay 안에 반복적으로 호출이 되면 첫 호출만 유요하게 호출하는 함수로 반환한다.
+
     <pre>
     var throttled = _.throttle(updatePosition, 100);
     $(window).scroll(throttled);</pre>
+
 * _.debounce(function, wait, [immediate]) : 특정 delay 이후에 호출이 되는 함수로 반환한다.
+
     <pre>
     var lazyLayout = _.debounce(calculateLayout, 300);
     $(window).resize(lazyLayout);</pre>
+
 * _.once(function) : 무조건 한번만 호출이되는 함수로 반환한다.
+
     <pre>
     var initialize = _.once(createApplication);
     initialize();
     initialize();
     // Application is only created once.</pre>
+
 * _.after(count, function) : 특정 회수의 호출이 이루어져야 유효 호출이되는 함수로 반환한다.
+
     <pre>
     var renderNotes = _.after(notes.length, render);
     _.each(notes, function(note) {
       note.asyncSave({success: renderNotes});
     });
     // renderNotes is run once, after all notes have saved.</pre>
+
 * _.before(count, function) : 몇회 이상 호출 되지 못하게 하는 함수로 반환한다.
+
     <pre>
     var monthlyMeeting = _.before(3, askForRaise);
     monthlyMeeting();
     monthlyMeeting();
     monthlyMeeting();
     // the result of any subsequent calls is the same as the second call</pre>
+
 * _.wrap(function, wrapper) : 함수를 wrapping한 함수를 반환한다.
+
     <pre>
     var hello = function(name) { return "hello: " + name; };
     hello = _.wrap(hello, function(func) {
@@ -311,12 +420,16 @@
     });
     hello();
     => 'before, hello: moe, after'</pre>
+
 * _.negate(predicate) : 인자의 부정형을 예측하는 함수를 반환한다.
+
     <pre>
     var isFalsy = _.negate(Boolean);
     _.find([-2, -1, 0, 1, 2], isFalsy);
     => 0</pre>
+
 * _.compose(*functions) : 입력받은 함수를 조합한 함수를 반환한다.
+
     <pre>
     var greet    = function(name){ return "hi: " + name; };
     var exclaim  = function(statement){ return statement.toUpperCase() + "!"; };
