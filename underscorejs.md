@@ -4,7 +4,8 @@
 ### Collection
 콜렉션(Collections)을 입력 받아 처리하는 유틸 함수.
 
-* _.each(list, iteratee, [context]) : 콜렉션의 내용을 반복하고 각 요소를 순차적으로 처리.
+* _.each(list, iteratee, [context]) : 
+콜렉션의 내용을 반복하고 각 요소를 순차적으로 처리.
 
     <pre>
     _.each([1, 2, 3], alert);
@@ -441,43 +442,271 @@
 객체를 확장하거나 객체를 분석
 
 * _.keys(object) : 인자 객체의 모든 key들을 반환한다.
+
+    <pre>
+    _.keys({one: 1, two: 2, three: 3});
+    => ["one", "two", "three"]</pre>
+
 * _.allKeys(object) : 
+
+    <pre>
+    function Stooge(name) {
+      this.name = name;
+    }
+    Stooge.prototype.silly = true;
+    _.allKeys(new Stooge("Moe"));
+    => ["name", "silly"]</pre>
+
 * _.values(object) : 인자 객체의 모든 value들을 반환한다.
+
+    <pre>
+    _.values({one: 1, two: 2, three: 3});
+    => [1, 2, 3]</pre>
+
 * _.mapObject(object, iteratee, [context]) : 
+
+    <pre>
+    _.mapObject({start: 5, end: 12}, function(val, key) {
+      return val + 5;
+    });
+    => {start: 10, end: 17}</pre>
+
 * _.pairs(object) : 인자 객체를 [key,value] 쌍의 리스트로 반환한다.
+  
+    <pre>
+    _.pairs({one: 1, two: 2, three: 3});
+    => [["one", 1], ["two", 2], ["three", 3]]</pre>
+
 * _.invert(object) : 인자 객체의 key와 value를 역전시켜 반환한다.
+
+    <pre>
+    _.invert({Moe: "Moses", Larry: "Louis", Curly: "Jerome"});
+    => {Moses: "Moe", Louis: "Larry", Jerome: "Curly"};</pre>
+
 * _.create(prototype, props) : 
+
+    <pre>
+    var moe = _.create(Stooge.prototype, {name: "Moe"});</pre>
+
 * _.functions(object) : 인자 객체가 가진 모든 함수 명을 반환한다.
+
+    <pre>
+    _.functions(_);
+    => ["all", "any", "bind", "bindAll", "clone", "compact", "compose" ...</pre>
+
 * _.findKey(object, predicate, [context]) : 
+
 * _.extend(destination, *sources) : 객체들을 통합하여 반환한다.
+
+    <pre>
+    _.extend({name: 'moe'}, {age: 50});
+    => {name: 'moe', age: 50}</pre>
+
 * _.extendOwn(destination, *sources) : 
+
 * _.pick(object, *keys) : 특정 key/value 만을 반환한다.
+
+    <pre>
+    _.pick({name: 'moe', age: 50, userid: 'moe1'}, 'name', 'age');
+    => {name: 'moe', age: 50}
+    _.pick({name: 'moe', age: 50, userid: 'moe1'}, function(value, key, object) {
+      return _.isNumber(value);
+    });
+    => {age: 50}</pre>
+
 * _.omit(object, *keys) : 특정 key/value를 제외한 나머지를 반환한다.
+
+    <pre>
+    _.omit({name: 'moe', age: 50, userid: 'moe1'}, 'userid');
+    => {name: 'moe', age: 50}
+    _.omit({name: 'moe', age: 50, userid: 'moe1'}, function(value, key, object) {
+      return _.isNumber(value);
+    });
+    => {name: 'moe', userid: 'moe1'}</pre>
+
 * _.defaults(object, *defaults) : 객체에 default 값을 설정한다.
+
+    <pre>
+    var iceCream = {flavor: "chocolate"};
+    _.defaults(iceCream, {flavor: "vanilla", sprinkles: "lots"});
+    => {flavor: "chocolate", sprinkles: "lots"}</pre>
+
 * _.clone(object) : 객체를 복사하여 반환한다.
+
+    <pre>
+    _.clone({name: 'moe'});
+    => {name: 'moe'};</pre>
+
 * _.tap(object, interceptor) : 객체를 인자로 받은 함수에 넘겨주고 객체를 다시 반환한다.
+
+    <pre>
+    _.chain([1,2,3,200])
+      .filter(function(num) { return num % 2 == 0; })
+      .tap(alert)
+      .map(function(num) { return num * num })
+      .value();
+    => // [2, 200] (alerted)
+    => [4, 40000]</pre>
+
 * _.has(object, key) : 객체가 해당 key를 가지고 있는지 여부를 반환한다.
-* _.matcher(attrs) : 해당 key/value를 포함하는지 판단하는 함수를 반환한다.
+
+    <pre>
+    _.has({a: 1, b: 2, c: 3}, "b");
+    => true</pre>
+
 * _.property(key) : 인자로 받은 key의 값을 반환하는 함수를 반환한다.
+
+    <pre>
+    var stooge = {name: 'moe'};
+    'moe' === _.property('name')(stooge);
+    => true</pre>
+
 * _.propertyOf(object) : 
+
+    <pre>
+    var stooge = {name: 'moe'};
+    _.propertyOf(stooge)('name');
+    => 'moe'</pre>
+
+* _.matcher(attrs) : 해당 key/value를 포함하는지 판단하는 함수를 반환한다.
+
+    <pre>
+    var ready = _.matcher({selected: true, visible: true});
+    var readyToGoList = _.filter(list, ready);</pre>
+
 * _.isEqual(object, other) : 객체를 비교하여 동일한지 판단한다.
+
+    <pre>
+    var stooge = {name: 'moe', luckyNumbers: [13, 27, 34]};
+    var clone  = {name: 'moe', luckyNumbers: [13, 27, 34]};
+    stooge == clone;
+    => false
+    _.isEqual(stooge, clone);
+    => true</pre>
+
 * _.isMatch(object, properties) : 
+
+    <pre>
+    var stooge = {name: 'moe', age: 32};
+    _.isMatch(stooge, {age: 32});
+    => true</pre>
+
 * _.isEmpty(object) : 빈객체인지 확인한다.
+
+    <pre>
+    _.isEmpty([1, 2, 3]);
+    => false
+    _.isEmpty({});
+    => true</pre>
+
 * _.isElement(object) : DOM 객체인지 확인한다.
+
+    <pre>
+    _.isElement(jQuery('body')[0]);
+    => true</pre>
+
 * _.isArray(object) : 배열인지 확인한다.
+
+    <pre>
+    (function(){ return _.isArray(arguments); })();
+    => false
+    _.isArray([1,2,3]);
+    => true</pre>
+
 * _.isObject(value) : 객체인지 확인한다.
+
+    <pre>
+    _.isObject({});
+    => true
+    _.isObject(1);
+    => false</pre>
+
 * _.isArguments(object) : 입력인자인지 확인한다.
+
+    <pre>
+    (function(){ return _.isArguments(arguments); })(1, 2, 3);
+    => true
+    _.isArguments([1,2,3]);
+    => false</[pre>
+
 * _.isFunction(object) : 함수인지 확인한다.
+
+    <pre>
+    _.isFunction(alert);
+    => true</pre>
+
 * _.isString(object) : 문자열인지 확인한다.
+
+    <pre>
+    _.isString("moe");
+    => true</pre>
+
 * _.isNumber(object) : 숫자인지 확인한다.
+
+    <pre>
+    _.isNumber(8.4 * 5);
+    => true</pre>
+
 * _.isFinite(object) : 유한 숫자인지 확인한다.
+
+    <pre>
+    _.isFinite(-101);
+    => true
+
+    _.isFinite(-Infinity);
+    => false</pre>
+
 * _.isBoolean(object) : 불리언 값인지 확인한다.
+
+    <pre>
+    _.isBoolean(null);
+    => false</pre>
+
 * _.isDate(object) : 날짜인지 확인한다.
+
+    <pre>
+    _.isDate(new Date());
+    => true</pre>
+
 * _.isRegExp(object) : 정규식인지 확인한다.
+
+    <pre>
+    _.isRegExp(/moe/);
+    => true</pre>
+
 * _.isError(object) : 
+
+    <pre>
+    try {
+      throw new TypeError("Example");
+    } catch (o_O) {
+      _.isError(o_O);
+    }
+    => true</pre>
+
 * _.isNaN(object) : NaN인지 확인한다.
+
+    <pre>
+    _.isNaN(NaN);
+    => true
+    isNaN(undefined);
+    => true
+    _.isNaN(undefined);
+    => false</pre>
+
 * _.isNull(object) : null인지 확인한다.
+
+    <pre>
+    _.isNull(null);
+    => true
+    _.isNull(undefined);
+    => false</pre>
+
 * _.isUndefined(value) : undefined인지 확인한다.
+
+    <pre>
+    _.isUndefined(window.missingVariable);
+    => true</pre>
 
 ### Utility
 유틸 함수들입니다.
@@ -614,6 +843,9 @@
 
 ### Object-Oriented Style
 
+    <pre>
+    _.map([1, 2, 3], function(n){ return n * 2; });
+    _([1, 2, 3]).map(function(n){ return n * 2; });</pre>
 
 ### Chaining
 연속적으로 결과를 처리하도록 구조화하는 함수형 프로그래밍 방법을 지원
