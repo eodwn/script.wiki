@@ -235,19 +235,94 @@
 함수를 확장하거나 호출 시점을 조절합니다.
 
 * _.bind(function, object, *arguments) : 함수에 object 값과 인자를 binding 합니다.
+    <pre>
+    var func = function(greeting){ return greeting + ': ' + this.name };
+    func = _.bind(func, {name: 'moe'}, 'hi');
+    func();
+    => 'hi: moe'</pre>
 * _.bindAll(object, *methodNames) : 입력받은 함수 이름들을 해당 객체에 모두 binding 합니다.
+    <pre>
+    var buttonView = {
+      label  : 'underscore',
+      onClick: function(){ alert('clicked: ' + this.label); },
+      onHover: function(){ console.log('hovering: ' + this.label); }
+    };
+    _.bindAll(buttonView, 'onClick', 'onHover');
+    // When the button is clicked, this.label will have the correct value.
+    jQuery('#underscore_button').on('click', buttonView.onClick);</pre>
 * _.partial(function, *arguments) : 기존의 함수에 인자값을 고정하여 새로운 함수를 반환한다.
+    <pre>
+    var subtract = function(a, b) { return b - a; };
+    sub5 = _.partial(subtract, 5);
+    sub5(20);
+    => 15
+
+    // Using a placeholder
+    subFrom20 = _.partial(subtract, _, 20);
+    subFrom20(5);
+    => 15</pre>
 * _.memoize(function, [hashFunction]) : 함수를 caching 함으로써 함수처리 속도를 높일 수 있도록합니다.
+    <pre>
+    var fibonacci = _.memoize(function(n) {
+      return n < 2 ? n: fibonacci(n - 1) + fibonacci(n - 2);
+    });</pre>
 * _.delay(function, wait, *arguments) : setTimeout 처럼 특정 시간이후에 함수 호출을 합니다.
+    <pre>
+    var log = _.bind(console.log, console);
+    _.delay(log, 1000, 'logged later');
+    => 'logged later' // Appears after one second.</pre>
 * _.defer(function, *arguments) : 함수가 종료되기 전에 호출되도록 함수 큐에 등록한다.
+    <pre>
+    _.defer(function(){ alert('deferred'); });
+    // Returns from the function before the alert runs.</pre>
 * _.throttle(function, wait, [options]) : 특정 delay 안에 반복적으로 호출이 되면 첫 호출만 유요하게 호출하는 함수로 반환한다.
+    <pre>
+    var throttled = _.throttle(updatePosition, 100);
+    $(window).scroll(throttled);</pre>
 * _.debounce(function, wait, [immediate]) : 특정 delay 이후에 호출이 되는 함수로 반환한다.
+    <pre>
+    var lazyLayout = _.debounce(calculateLayout, 300);
+    $(window).resize(lazyLayout);</pre>
 * _.once(function) : 무조건 한번만 호출이되는 함수로 반환한다.
+    <pre>
+    var initialize = _.once(createApplication);
+    initialize();
+    initialize();
+    // Application is only created once.</pre>
 * _.after(count, function) : 특정 회수의 호출이 이루어져야 유효 호출이되는 함수로 반환한다.
+    <pre>
+    var renderNotes = _.after(notes.length, render);
+    _.each(notes, function(note) {
+      note.asyncSave({success: renderNotes});
+    });
+    // renderNotes is run once, after all notes have saved.</pre>
 * _.before(count, function) : 몇회 이상 호출 되지 못하게 하는 함수로 반환한다.
+    <pre>
+    var monthlyMeeting = _.before(3, askForRaise);
+    monthlyMeeting();
+    monthlyMeeting();
+    monthlyMeeting();
+    // the result of any subsequent calls is the same as the second call</pre>
 * _.wrap(function, wrapper) : 함수를 wrapping한 함수를 반환한다.
+    <pre>
+    var hello = function(name) { return "hello: " + name; };
+    hello = _.wrap(hello, function(func) {
+      return "before, " + func("moe") + ", after";
+    });
+    hello();
+    => 'before, hello: moe, after'</pre>
 * _.negate(predicate) : 인자의 부정형을 예측하는 함수를 반환한다.
+    <pre>
+    var isFalsy = _.negate(Boolean);
+    _.find([-2, -1, 0, 1, 2], isFalsy);
+    => 0</pre>
 * _.compose(*functions) : 입력받은 함수를 조합한 함수를 반환한다.
+    <pre>
+    var greet    = function(name){ return "hi: " + name; };
+    var exclaim  = function(statement){ return statement.toUpperCase() + "!"; };
+    var welcome = _.compose(greet, exclaim);
+    welcome('moe');
+    => 'hi: MOE!'</pre>
 
 ### Object
 객체를 확장하거나 객체를 분석
@@ -295,26 +370,143 @@
 유틸 함수들입니다.
 
 - _.noConflict() : underscore 객체를 반환합니다.
+
+    <pre>
+    var underscore = _.noConflict();</pre>
+
 - _.identity(value) : 입력받은 인자를 반환합니다.
+
+    <pre>
+    var stooge = {name: 'moe'};
+    stooge === _.identity(stooge);
+    => true</pre>
+
 - _.constant(value) : 입력받은 인자를 반환하는 함수를 반환합니다.
+
+    <pre>
+    var stooge = {name: 'moe'};
+    stooge === _.constant(stooge)();
+    => true</pre>
+
 - _.noop() : undefined를 반환합니다.
+    
+    <pre>
+    obj.initialize = _.noop;</pre>
+
 - _.times(n, iteratee, [context]) : 입력된 n 번 만큼 함수를 반복합니다. 반복시에 index값을 인자로 받으며 결과값의 배열을 반환합니다.
+    
+    <pre>
+    _(3).times(function(n){ genie.grantWishNumber(n); });</pre>
+
 - _.random(min, max) : 범위내의 random값을 생성합니다.
+
+    <pre>
+    _.random(0, 100);
+    => 42</pre>
+
 - _.mixin(object) : 객체에 함수를 추가하여 확장합니다.
+
+    <pre>
+    _.mixin({
+      capitalize: function(string) {
+        return string.charAt(0).toUpperCase() + string.substring(1).toLowerCase();
+      }
+    });
+    _("fabio").capitalize();
+    => "Fabio"</pre>
+
 - _.iteratee(value, [context]) : 콜랙션에서 각 요소에 대한 값을 처리하는 콜백함수를 반환합니다.
+
+    <pre>
+    // No value
+    _.iteratee();
+    => _.identity()
+
+    // Function
+    _.iteratee(function(n) { return n * 2; });
+    => function(n) { return n * 2; }
+
+    // Object
+    _.iteratee({firstName: 'Chelsea'});
+    => _.matcher({firstName: 'Chelsea'});
+
+    // Anything else
+    _.iteratee('firstName');
+    => _.property('firstName');</pre>
+
 - _.uniqueId([prefix]) : unique ID를 생성합니다. prefix를 받으면 prefix에 ID를 붙여서 반환합니다.
+
+    <pre>
+    _.uniqueId('contact_');
+    => 'contact_104'</pre>
+
 - _.escape(string) : HTML에 삽입가능한 문자열로 변환하여 반환합니다.
+
+    <pre>
+    _.escape('Curly, Larry & Moe');
+    => "Curly, Larry &amp; Moe"</pre>
+
 - _.unescape(string) : escape 함수의 반대로 escape 변환된 문자를 재변환하여 반환합니다.
+
+    <pre>
+    _.unescape('Curly, Larry &amp; Moe');
+    => "Curly, Larry & Moe"</pre>
+
 - _.result(object, property, [defaultValue]) : 인자로 받은 이름을 가진 객체 값이 함수이면 해당 함수를 실행하여 값을 반환한다.
+
+    <pre>
+    var object = {cheese: 'crumpets', stuff: function(){ return 'nonsense'; }};
+    _.result(object, 'cheese');
+    => "crumpets"
+    _.result(object, 'stuff');
+    => "nonsense"
+    _.result(object, 'meat', 'ham');
+    => "ham"</pre>
+
 - _.now() : 현재 시간을 정수형 timestamp로 반환한다.
+
+    <pre>
+    _.now();
+    => 1392066795351</pre>
+
 - _.template(templateString, [settings]) : 탬플릿 포맷이 적용된 함수를 반환한다. <%= %>는 변수나 함수호출, <% %> javascript 코드 호출, <%- %>는 HTML-escape된 문자를 처리한다.
+
+    <pre>
+    var compiled = _.template("hello: <%= name %>");
+    compiled({name: 'moe'});
+    => "hello: moe"
+
+    var template = _.template("<b><%- value %></b>");
+    template({value: '<script>'});
+    => "<b>&lt;script&gt;</b>"
+
+    var compiled = _.template("<% print('Hello ' + epithet); %>");
+    compiled({epithet: "stooge"});
+    => "Hello stooge"
+
+    _.templateSettings = {
+      interpolate: /\{\{(.+?)\}\}/g
+    };
+
+    var template = _.template("Hello {{ name }}!");
+    template({name: "Mustache"});
+    => "Hello Mustache!"
+
+    _.template("Using 'with': <%= data.answer %>", {variable: 'data'})({answer: 'no'});
+    => "Using 'with': no"
+
+    <script>
+      JST.project = <%= _.template(jstText).source %>;
+    </script></pre>
 
 ### Object-Oriented Style
 
 
 ### Chaining
 연속적으로 결과를 처리하도록 구조화하는 함수형 프로그래밍 방법을 지원
+
 - _.chain(obj) : value가 호출되기 전까지 계속해서 wrapped 객체를 반환 받도록한다
+
     <pre>
     var stooges = [{name: 'curly', age: 25}, {name: 'moe', age: 21}, {name: 'larry', age: 23}];
     var youngest = _.chain(stooges)
@@ -323,7 +515,9 @@
       .first()
       .value();
     => "moe is 21"</pre>
+
 - _.chain(obj).value() : wrapped객체의 값을 반환한다.
+
     <pre>
     _.chain([1, 2, 3]).reverse().value();
     => [3, 2, 1]</pre>
