@@ -125,25 +125,111 @@
 배열을 기본인자로 받아들이며 해당 배열을 변환하거나 분석합니다.
 
 * _.first(array, [n]) : 배열의 첫번째 값을 반환합니다.
+    <pre>
+    _.first([5, 4, 3, 2, 1]);
+    => 5</pre>
 * _.initial(array, [n]) : 마지막 값을 제외한 나머지를 반환합니다. n을 입력받으면 뒤에서 n개의 값을 제외한 나머지를 반환합니다.
+    <pre>
+    _.initial([5, 4, 3, 2, 1]);
+    => [5, 4, 3, 2]</pre>
 * _.last(array, [n]) : 마지막 값을 반환합니다.
+    <pre>
+    _.last([5, 4, 3, 2, 1]);
+    => 1</pre>
 * _.rest(array, [index]) : 첫번째 값을 제외한 나머지를 반환합니다. n을 입력받으면 앞에서 n개의 값을 제외한 나머지를 반환합니다.
+    <pre>
+    _.rest([5, 4, 3, 2, 1]);
+    => [4, 3, 2, 1]</pre>
 * _.compact(array) : false 값들을 제외한 값들을 반환합니다.
+    <pre>
+    _.compact([0, 1, false, 2, '', 3]);
+    => [1, 2, 3]</pre>
 * _.flatten(array, [shallow]) : 배열내의 차원을 제거하여 반환합니다.
+    <pre>
+    _.flatten([1, [2], [3, [[4]]]]);
+    => [1, 2, 3, 4];
+ 
+    _.flatten([1, [2], [3, [[4]]]], true);
+    => [1, 2, 3, [[4]]];</pre>
 * _.without(array, *values) : 제외할 값들을 인자로 넘겨주어 배열에서 해당 값을 제외한 값들을 반환합니다.
+    <pre>
+    _.without([1, 2, 1, 0, 3, 1, 4], 0, 1);
+    => [2, 3, 4]</pre>
 * _.union(*arrays) : 배열들을 합집합화 하여 반환합니다.
+    <pre>
+    _.union([1, 2, 3], [101, 2, 1, 10], [2, 1]);
+    => [1, 2, 3, 101, 10]</pre>
 * _.intersection(*arrays) : 배열들을 교집합화 하여 반환합니다.
+    <pre>
+    _.intersection([1, 2, 3], [101, 2, 1, 10], [2, 1]);
+    => [1, 2]</pre>
 * _.difference(array, *others) : 배열들을 차집합화 하여 반환합니다.
+    <pre>
+    _.difference([1, 2, 3, 4, 5], [5, 2, 10]);
+    => [1, 3, 4]</pre>
 * _.uniq(array, [isSorted], [iteratee]) : 중복값을 제외하여 반환합니다.
+    <pre>
+    _.uniq([1, 2, 1, 4, 1, 3]);
+    => [1, 2, 4, 3]</pre>
 * _.zip(*arrays) : 인자로 넘겨받은 배열들을 인덱스가 동일한 값들 끼리 묶어서 반환합니다.
+    <pre>
+    _.zip(['moe', 'larry', 'curly'], [30, 40, 50], [true, false, false]);
+    => [["moe", 30, true], ["larry", 40, false], ["curly", 50, false]]</pre>
 * _.unzip(array) : 
+    <pre>
+    _.unzip([["moe", 30, true], ["larry", 40, false], ["curly", 50, false]]);
+    => [['moe', 'larry', 'curly'], [30, 40, 50], [true, false, false]]</pre>
 * _.object(list, [values]) : 인자로 넘겨받은 배열들을 합쳐서 key/value를 가지는 객체로 만들어 반환합니다.
+    <pre>
+    _.object(['moe', 'larry', 'curly'], [30, 40, 50]);
+    => {moe: 30, larry: 40, curly: 50}
+
+    _.object([['moe', 30], ['larry', 40], ['curly', 50]]);
+    => {moe: 30, larry: 40, curly: 50}</pre>
 * _.indexOf(array, value, [isSorted]) : 배열내 해당 값의 첫번째 인덱스를 반환합니다.
+    <pre>
+    _.indexOf([1, 2, 3], 2);
+    => 1</pre>
 * _.lastIndexOf(array, value, [fromIndex]) : 배열내 해당 값의 마지막 인덱스를 반환합니다.
+    <pre>
+    _.lastIndexOf([1, 2, 3, 1, 2, 3], 2);
+    => 4</pre>
 * _.sortedIndex(list, value, [iteratee], [context]) : 해당 값을 배열에 삽입하여 정렬되었을 때의 인덱스 값을 반환합니다.
+    <pre>
+    _.sortedIndex([10, 20, 30, 40, 50], 35);
+    => 3
+
+    var stooges = [{name: 'moe', age: 40}, {name: 'curly', age: 60}];
+    _.sortedIndex(stooges, {name: 'larry', age: 50}, 'age');
+    => 1</pre>
 * _.findIndex(array, predicate, [context]) : 
-* _.findLastIndex(array, predicate, [context]) : 
+    <pre>
+    _.findIndex([4, 6, 8, 12], isPrime);
+    => -1 // not found
+    _.findIndex([4, 6, 7, 12], isPrime);
+    => 2</pre>
+* _.findLastIndex(array, predicate, [context]) :
+    <pre>
+    var users = [{'id': 1, 'name': 'Bob', 'last': 'Brown'},
+             {'id': 2, 'name': 'Ted', 'last': 'White'},
+             {'id': 3, 'name': 'Frank', 'last': 'James'},
+             {'id': 4, 'name': 'Ted', 'last': 'Jones'}];
+    _.findLastIndex(users, {
+      name: 'Ted'
+    });
+    => 3</pre> 
 * _.range([start], stop, [step]) : 인자 범위에 해당하는 값의 배열을 생성하여 반환합니다.
+    <pre>
+    _.range(10);
+    => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    _.range(1, 11);
+    => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    _.range(0, 30, 5);
+    => [0, 5, 10, 15, 20, 25]
+    _.range(0, -10, -1);
+    => [0, -1, -2, -3, -4, -5, -6, -7, -8, -9]
+    _.range(0);
+    => []</pre>
 
 ### Function
 함수를 확장하거나 호출 시점을 조절합니다.
