@@ -171,39 +171,39 @@
     => [[1, 3, 5], [0, 2, 4]]</pre>
 
 ### Array
-배열을 기본인자로 받아들이며 해당 배열을 변환하거나 분석합니다.
+배열을 기본인자로 받아들이며 해당 배열을 변환하거나 분석.
 
-* _.first(array, [n]) : 배열의 첫번째 값을 반환합니다.
+* _.first(array, [n]) : 배열의 첫번째 값을 반환.
 
     <pre>
     _.first([5, 4, 3, 2, 1]);
     => 5</pre>
 
-* _.initial(array, [n]) : 마지막 값을 제외한 나머지를 반환합니다. n을 입력받으면 뒤에서 n개의 값을 제외한 나머지를 반환합니다.
+* _.initial(array, [n]) : 마지막 값을 제외한 나머지를 반환.
 
     <pre>
     _.initial([5, 4, 3, 2, 1]);
     => [5, 4, 3, 2]</pre>
 
-* _.last(array, [n]) : 마지막 값을 반환합니다.
+* _.last(array, [n]) : 마지막 값을 반환.
 
     <pre>
     _.last([5, 4, 3, 2, 1]);
     => 1</pre>
 
-* _.rest(array, [index]) : 첫번째 값을 제외한 나머지를 반환합니다. n을 입력받으면 앞에서 n개의 값을 제외한 나머지를 반환합니다.
+* _.rest(array, [index]) : 첫번째 값을 제외한 나머지를 반환.
 
     <pre>
     _.rest([5, 4, 3, 2, 1]);
     => [4, 3, 2, 1]</pre>
 
-* _.compact(array) : false 값들을 제외한 값들을 반환합니다.
+* _.compact(array) : false 값들을 제외한 값들을 반환.
 
     <pre>
     _.compact([0, 1, false, 2, '', 3]);
     => [1, 2, 3]</pre>
 
-* _.flatten(array, [shallow]) : 배열내의 차원을 제거하여 반환합니다.
+* _.flatten(array, [shallow]) : 배열을 병합하여 반환.
 
     <pre>
     _.flatten([1, [2], [3, [[4]]]]);
@@ -212,49 +212,49 @@
     _.flatten([1, [2], [3, [[4]]]], true);
     => [1, 2, 3, [[4]]];</pre>
 
-* _.without(array, *values) : 제외할 값들을 인자로 넘겨주어 배열에서 해당 값을 제외한 값들을 반환합니다.
+* _.without(array, *values) : 인자로 넘겨준 값을 제외한 나머지를 반환.
 
     <pre>
     _.without([1, 2, 1, 0, 3, 1, 4], 0, 1);
     => [2, 3, 4]</pre>
 
-* _.union(*arrays) : 배열들을 합집합화 하여 반환합니다.
+* _.union(*arrays) : 배열들을 합집합화 하여 반환.
 
     <pre>
     _.union([1, 2, 3], [101, 2, 1, 10], [2, 1]);
     => [1, 2, 3, 101, 10]</pre>
 
-* _.intersection(*arrays) : 배열들을 교집합화 하여 반환합니다.
+* _.intersection(*arrays) : 배열들을 교집합화 하여 반환.
 
     <pre>
     _.intersection([1, 2, 3], [101, 2, 1, 10], [2, 1]);
     => [1, 2]</pre>
 
-* _.difference(array, *others) : 배열들을 차집합화 하여 반환합니다.
+* _.difference(array, *others) : 배열들을 차집합화 하여 반환.
 
     <pre>
     _.difference([1, 2, 3, 4, 5], [5, 2, 10]);
     => [1, 3, 4]</pre>
 
-* _.uniq(array, [isSorted], [iteratee]) : 중복값을 제외하여 반환합니다.
+* _.uniq(array, [isSorted], [iteratee]) : 중복값을 제외하여 반환.
 
     <pre>
     _.uniq([1, 2, 1, 4, 1, 3]);
     => [1, 2, 4, 3]</pre>
 
-* _.zip(*arrays) : 인자로 넘겨받은 배열들을 인덱스가 동일한 값들 끼리 묶어서 반환합니다.
+* _.zip(*arrays) : 인자로 넘겨받은 배열들을 인덱스가 동일한 값들 끼리 묶어서 반환.
 
     <pre>
     _.zip(['moe', 'larry', 'curly'], [30, 40, 50], [true, false, false]);
     => [["moe", 30, true], ["larry", 40, false], ["curly", 50, false]]</pre>
 
-* _.unzip(array) : 
+* _.unzip(array) : 배열이 주어지면 새로운 배열을 반환.
 
     <pre>
     _.unzip([["moe", 30, true], ["larry", 40, false], ["curly", 50, false]]);
     => [['moe', 'larry', 'curly'], [30, 40, 50], [true, false, false]]</pre>
 
-* _.object(list, [values]) : 인자로 넘겨받은 배열들을 합쳐서 key/value를 가지는 객체로 만들어 반환합니다.
+* _.object(list, [values]) : 인자로 넘겨받은 배열들을 합쳐서 key/value를 가지는 객체로 만들어 반환.
 
     <pre>
     _.object(['moe', 'larry', 'curly'], [30, 40, 50]);
@@ -263,19 +263,19 @@
     _.object([['moe', 30], ['larry', 40], ['curly', 50]]);
     => {moe: 30, larry: 40, curly: 50}</pre>
 
-* _.indexOf(array, value, [isSorted]) : 배열내 해당 값의 첫번째 인덱스를 반환합니다.
+* _.indexOf(array, value, [isSorted]) : 배열내 해당 값의 첫번째 인덱스를 반환.
 
     <pre>
     _.indexOf([1, 2, 3], 2);
     => 1</pre>
 
-* _.lastIndexOf(array, value, [fromIndex]) : 배열내 해당 값의 마지막 인덱스를 반환합니다.
+* _.lastIndexOf(array, value, [fromIndex]) : 배열내 해당 값의 마지막 인덱스를 반환.
 
     <pre>
     _.lastIndexOf([1, 2, 3, 1, 2, 3], 2);
     => 4</pre>
 
-* _.sortedIndex(list, value, [iteratee], [context]) : 해당 값을 배열에 삽입하여 정렬되었을 때의 인덱스 값을 반환합니다.
+* _.sortedIndex(list, value, [iteratee], [context]) : 해당 값을 배열에 삽입하여 정렬되었을 때의 인덱스 값을 반환.
     <pre>
     _.sortedIndex([10, 20, 30, 40, 50], 35);
     => 3
@@ -292,7 +292,7 @@
     _.findIndex([4, 6, 7, 12], isPrime);
     => 2</pre>
 
-* _.findLastIndex(array, predicate, [context]) :
+* _.findLastIndex(array, predicate, [context]) : 배열을 역순으로 반복하여 끝에 가장 가까운 인덱스를 반환.
 
     <pre>
     var users = [{'id': 1, 'name': 'Bob', 'last': 'Brown'},
@@ -304,7 +304,7 @@
     });
     => 3</pre> 
 
-* _.range([start], stop, [step]) : 인자 범위에 해당하는 값의 배열을 생성하여 반환합니다.
+* _.range([start], stop, [step]) : 인자 범위에 해당하는 값의 배열을 생성하여 반환.
 
     <pre>
     _.range(10);
@@ -319,9 +319,9 @@
     => []</pre>
 
 ### Function
-함수를 확장하거나 호출 시점을 조절합니다.
+함수를 확장하거나 호출 시점을 조절.
 
-* _.bind(function, object, *arguments) : 함수에 object 값과 인자를 binding 합니다.
+* _.bind(function, object, *arguments) : 함수에 object 값과 인자를 binding 함.
 
     <pre>
     var func = function(greeting){ return greeting + ': ' + this.name };
@@ -329,7 +329,7 @@
     func();
     => 'hi: moe'</pre>
 
-* _.bindAll(object, *methodNames) : 입력받은 함수 이름들을 해당 객체에 모두 binding 합니다.
+* _.bindAll(object, *methodNames) : 입력받은 함수 이름들을 해당 객체에 모두 binding 함.
 
     <pre>
     var buttonView = {
