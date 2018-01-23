@@ -354,21 +354,21 @@
     subFrom20(5);
     => 15</pre>
 
-* _.memoize(function, [hashFunction]) : 함수를 caching 함으로써 함수처리 속도를 높임.
+* _.memoize(function, [hashFunction]) : 함수를 메모하여 느리게 실행되는 계산 속도를 높이는 데 유용.
 
     <pre>
     var fibonacci = _.memoize(function(n) {
-      return n < 2 ? n: fibonacci(n - 1) + fibonacci(n - 2);
+      return n < 2 ? n : fibonacci(n - 1) + fibonacci(n - 2);
     });</pre>
 
-* _.delay(function, wait, *arguments) : setTimeout 처럼 특정 시간이후에 함수 호출을 합니다.
+* _.delay(function, wait, *arguments) : setTimeout 처럼 특정 시간이후에 함수 호출.
 
     <pre>
     var log = _.bind(console.log, console);
     _.delay(log, 1000, 'logged later');
     => 'logged later' // Appears after one second.</pre>
 
-* _.defer(function, *arguments) : 함수가 종료되기 전에 호출되도록 함수 큐에 등록한다.
+* _.defer(function, *arguments) : 함수가 종료되기 전에 호출되도록 함수.
 
     <pre>
     _.defer(function(){ alert('deferred'); });
