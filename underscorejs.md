@@ -368,13 +368,13 @@
     _.delay(log, 1000, 'logged later');
     => 'logged later' // Appears after one second.</pre>
 
-* _.defer(function, *arguments) : 함수가 종료되기 전에 호출되도록 함수.
+* _.defer(function, *arguments) : 
 
     <pre>
     _.defer(function(){ alert('deferred'); });
     // Returns from the function before the alert runs.</pre>
 
-* _.throttle(function, wait, [options]) : 특정 delay 안에 반복적으로 호출이 되면 첫 호출만 유요하게 호출하는 함수로 반환한다.
+* _.throttle(function, wait, [options]) : 특정 delay 안에 반복적으로 호출이 되면 첫 호출만 유요하게 호출하는 함수.
 
     <pre>
     var throttled = _.throttle(updatePosition, 100);
