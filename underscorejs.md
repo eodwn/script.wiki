@@ -341,7 +341,7 @@
     // When the button is clicked, this.label will have the correct value.
     jQuery('#underscore_button').on('click', buttonView.onClick);</pre>
 
-* _.partial(function, *arguments) : 기존의 함수에 인자값을 고정하여 새로운 함수를 반환한다.
+* _.partial(function, *arguments) : 기존의 함수에 인자값을 고정하여 새로운 함수를 반환.
 
     <pre>
     var subtract = function(a, b) { return b - a; };
@@ -354,7 +354,7 @@
     subFrom20(5);
     => 15</pre>
 
-* _.memoize(function, [hashFunction]) : 함수를 caching 함으로써 함수처리 속도를 높일 수 있도록합니다.
+* _.memoize(function, [hashFunction]) : 함수를 caching 함으로써 함수처리 속도를 높임.
 
     <pre>
     var fibonacci = _.memoize(function(n) {
